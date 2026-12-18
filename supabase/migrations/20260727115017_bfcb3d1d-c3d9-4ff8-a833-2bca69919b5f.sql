@@ -1,0 +1,2 @@
+ALTER TABLE public.atendentes DROP CONSTRAINT IF EXISTS atendentes_papel_check;
+ALTER TABLE public.atendentes ADD CONSTRAINT atendentes_papel_check CHECK (papel = ANY (ARRAY['monitor_acessibilidade'::text, 'monitor_libras'::text, 'monitor_cuidador'::text, 'motorista'::text, 'equipe_medica'::text, 'monitor'::text]));

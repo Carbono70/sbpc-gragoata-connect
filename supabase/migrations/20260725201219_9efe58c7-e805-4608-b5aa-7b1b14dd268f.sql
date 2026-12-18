@@ -1,0 +1,2 @@
+ALTER TABLE public.atendentes DROP CONSTRAINT IF EXISTS atendentes_status_check;
+ALTER TABLE public.atendentes ADD CONSTRAINT atendentes_status_check CHECK (status = ANY (ARRAY['disponivel'::text,'em_atendimento'::text,'fora_de_servico'::text]));

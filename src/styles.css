@@ -1,0 +1,582 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource/opendyslexic/400.css";
+@import "@fontsource/opendyslexic/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* Modo impressão (?print=1) — usado para gerar PDF dos manuais no /admin.
+   Esconde cromo do app (header, footer, botões flutuantes, banners) para
+   capturar apenas o conteúdo. */
+body.print-mode header,
+body.print-mode footer,
+body.print-mode .no-print,
+body.print-mode [vw],
+body.print-mode div[vw="true"] {
+  display: none !important;
+}
+body.print-mode main > div {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  max-width: none !important;
+}
+
+
+/*
+ * SBPC 2026 UFF — Visual derivado do banner oficial:
+ * verde bandeira, laranja vibrante, azul profundo, vermelho-coral, creme.
+ * Tipografia display impactante (Archivo Black) + corpo legível (Inter).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sbpc-green: var(--sbpc-green);
+  --color-sbpc-green-deep: var(--sbpc-green-deep);
+  --color-sbpc-orange: var(--sbpc-orange);
+  --color-sbpc-blue: var(--sbpc-blue);
+  --color-sbpc-red: var(--sbpc-red);
+  --color-sbpc-cream: var(--sbpc-cream);
+
+  /* Cartões de ação — paleta dessaturada (avaliação Thayanne Rangel) */
+  --color-card-medical: var(--card-medical);
+  --color-card-medical-icon: var(--card-medical-icon);
+  --color-card-child: var(--card-child);
+  --color-card-child-icon: var(--card-child-icon);
+  --color-card-locate: var(--card-locate);
+  --color-card-locate-icon: var(--card-locate-icon);
+  --color-card-access: var(--card-access);
+  --color-card-access-icon: var(--card-access-icon);
+  --color-card-transport: var(--card-transport);
+  --color-card-transport-icon: var(--card-transport-icon);
+  --color-card-on-color: var(--card-on-color);
+
+
+  /* Aliases legados */
+  --color-uff-blue: var(--sbpc-blue);
+  --color-uff-blue-deep: var(--sbpc-blue);
+  --color-sbpc-accent: var(--sbpc-orange);
+
+  --font-display: "Archivo Black", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Paleta de baixa saturação — acessibilidade cognitiva e sensorial */
+  --sbpc-green-deep: oklch(0.40 0.05 165);   /* #2F5A4A */
+  --sbpc-green: oklch(0.46 0.05 165);         /* #35574D */
+  --sbpc-orange: oklch(0.72 0.09 40);         /* coral suave (legado) */
+  --sbpc-blue: oklch(0.40 0.05 165);          /* alias do verde p/ legado */
+  --sbpc-red: oklch(0.62 0.13 35);
+  --sbpc-cream: oklch(0.96 0.005 90);         /* #F3F3EF */
+
+  /* Cartões */
+  --card-medical: oklch(0.72 0.09 40);        /* #D88B72 */
+  --card-medical-icon: oklch(0.63 0.11 40);   /* #C26F56 */
+  --card-child: #8fb8c1;
+  --card-child-icon: #799ca4;
+  --card-locate: oklch(0.69 0.06 240);        /* #7FA0BC */
+  --card-locate-icon: oklch(0.60 0.07 240);   /* #6586A3 */
+  --card-access: oklch(0.69 0.05 145);        /* #8DA88E */
+  --card-access-icon: oklch(0.59 0.06 145);   /* #6F8D70 */
+  --card-transport: oklch(0.76 0.10 80);      /* #D2AE6A */
+  --card-transport-icon: oklch(0.66 0.10 80); /* #B8924D */
+  --card-on-color: oklch(1 0 0);              /* texto sobre cartões coloridos */
+
+
+  --background: oklch(0.96 0.005 90);         /* #F3F3EF */
+  --foreground: oklch(0.46 0.05 165);         /* #35574D */
+
+  --card: oklch(0.98 0.004 90);
+  --card-foreground: oklch(0.46 0.05 165);
+
+  --popover: oklch(0.98 0.004 90);
+  --popover-foreground: oklch(0.46 0.05 165);
+
+  --primary: var(--sbpc-green-deep);
+  --primary-foreground: oklch(0.98 0.004 90);
+
+  --secondary: oklch(0.93 0.008 130);         /* #DDE2D8 */
+  --secondary-foreground: oklch(0.40 0.05 165);
+
+  --muted: oklch(0.94 0.006 110);             /* #ECEEE8 */
+  --muted-foreground: oklch(0.52 0.04 165);
+
+  --accent: var(--card-transport);
+  --accent-foreground: oklch(0.99 0 0);
+
+  --destructive: var(--card-medical);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: var(--sbpc-green-deep);
+  --success-foreground: oklch(0.99 0 0);
+
+  --warning: oklch(0.76 0.10 80);
+  --warning-foreground: oklch(0.30 0.05 80);
+
+  --border: oklch(0.88 0.008 130);
+  --input: oklch(0.88 0.008 130);
+  --ring: var(--sbpc-green-deep);
+
+  --chart-1: var(--sbpc-green-deep);
+  --chart-2: var(--card-transport);
+  --chart-3: var(--card-locate);
+  --chart-4: var(--card-medical);
+  --chart-5: var(--card-access);
+
+  --sidebar: oklch(0.96 0.005 90);
+  --sidebar-foreground: oklch(0.46 0.05 165);
+  --sidebar-primary: var(--sbpc-green-deep);
+  --sidebar-primary-foreground: oklch(0.98 0.004 90);
+  --sidebar-accent: oklch(0.93 0.008 130);
+  --sidebar-accent-foreground: oklch(0.40 0.05 165);
+  --sidebar-border: oklch(0.88 0.008 130);
+  --sidebar-ring: var(--sbpc-green-deep);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 165);
+  --foreground: oklch(0.96 0.005 90);
+  --card: oklch(0.24 0.02 165);
+  --card-foreground: oklch(0.96 0.005 90);
+  --popover: oklch(0.24 0.02 165);
+  --popover-foreground: oklch(0.96 0.005 90);
+  --primary: oklch(0.78 0.06 165);
+  --primary-foreground: oklch(0.18 0.02 165);
+  --secondary: oklch(0.30 0.02 165);
+  --secondary-foreground: oklch(0.96 0.005 90);
+  --muted: oklch(0.28 0.02 165);
+  --muted-foreground: oklch(0.78 0.02 90);
+  --accent: oklch(0.66 0.09 80);
+  --accent-foreground: oklch(0.16 0.02 165);
+  --destructive: oklch(0.60 0.13 35);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.65 0.10 155);
+  --success-foreground: oklch(0.12 0.02 155);
+  --warning: oklch(0.72 0.11 80);
+  --warning-foreground: oklch(0.18 0.03 80);
+  --border: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.78 0.06 165);
+
+  /* Paleta institucional em dark */
+  --sbpc-green-deep: oklch(0.78 0.06 165);
+  --sbpc-green: oklch(0.70 0.06 165);
+  --sbpc-orange: oklch(0.68 0.10 40);
+  --sbpc-blue: oklch(0.78 0.06 165);
+  --sbpc-red: oklch(0.62 0.13 35);
+  --sbpc-cream: oklch(0.24 0.02 165);
+
+  /* Cartões tonais — versões escuras mantendo o matiz de cada categoria */
+  --card-medical: oklch(0.48 0.10 40);
+  --card-medical-icon: oklch(0.40 0.10 40);
+  --card-child: oklch(0.48 0.05 220);
+  --card-child-icon: oklch(0.40 0.05 220);
+  --card-locate: oklch(0.48 0.07 240);
+  --card-locate-icon: oklch(0.40 0.07 240);
+  --card-access: oklch(0.48 0.06 145);
+  --card-access-icon: oklch(0.40 0.06 145);
+  --card-transport: oklch(0.52 0.10 80);
+  --card-transport-icon: oklch(0.44 0.10 80);
+  --card-on-color: oklch(0.98 0.005 90);
+
+  --chart-1: oklch(0.78 0.06 165);
+  --chart-2: oklch(0.72 0.11 80);
+  --chart-3: oklch(0.70 0.08 240);
+  --chart-4: oklch(0.68 0.12 40);
+  --chart-5: oklch(0.72 0.08 145);
+
+  --sidebar: oklch(0.20 0.02 165);
+  --sidebar-foreground: oklch(0.96 0.005 90);
+  --sidebar-primary: oklch(0.78 0.06 165);
+  --sidebar-primary-foreground: oklch(0.18 0.02 165);
+  --sidebar-accent: oklch(0.30 0.02 165);
+  --sidebar-accent-foreground: oklch(0.96 0.005 90);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.78 0.06 165);
+}
+
+/* Utilitários institucionais — sobrescrever gradientes claros no modo escuro */
+.dark .bg-institutional {
+  background-image: linear-gradient(180deg, oklch(0.22 0.02 165) 0%, oklch(0.18 0.02 165) 100%);
+  color: var(--color-foreground);
+  border-bottom-color: var(--color-border);
+}
+.dark .bg-institutional-soft {
+  background-image: linear-gradient(180deg, oklch(0.22 0.02 165) 0%, oklch(0.18 0.02 165) 100%);
+}
+.dark .bg-sbpc-blue {
+  background-color: oklch(0.30 0.03 165);
+  color: oklch(0.98 0.005 90);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@utility skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  transition: top 0.2s;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+/* Faixa institucional — gradiente suave, baixa saturação */
+@utility bg-institutional {
+  background-image: linear-gradient(
+    180deg,
+    oklch(0.97 0.006 110) 0%,
+    oklch(0.94 0.008 130) 100%
+  );
+  color: var(--color-sbpc-green-deep);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@utility bg-institutional-soft {
+  background-image: linear-gradient(180deg, oklch(0.94 0.006 110) 0%, oklch(0.96 0.005 90) 100%);
+}
+
+/* Bloco verde institucional — útil para CTAs e badges */
+@utility bg-sbpc-blue {
+  background-color: var(--color-sbpc-green-deep);
+  color: oklch(0.99 0 0);
+}
+
+/* ============================================================
+ * Acessibilidade: modos ativados pelo botão flutuante.
+ * Classes aplicadas em <html> via src/lib/a11y.ts
+ * ============================================================ */
+
+/* Texto maior — escala global de fontes (rem-based) */
+html.a11y-large-text {
+  font-size: 118%;
+}
+
+/* Alto contraste — sobrescreve tokens semânticos */
+html.a11y-high-contrast {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0.18 0.12 270);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.18 0 0);
+  --accent: oklch(0.55 0.22 30);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.45 0.25 28);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.35 0.15 152);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.55 0.18 70);
+  --warning-foreground: oklch(0 0 0);
+  --border: oklch(0 0 0);
+  --input: oklch(0.25 0 0);
+  --ring: oklch(0.55 0.22 30);
+}
+html.a11y-high-contrast * {
+  border-color: oklch(0 0 0) !important;
+}
+html.a11y-high-contrast a,
+html.a11y-high-contrast button {
+  text-decoration-thickness: 2px;
+}
+html.a11y-high-contrast :focus-visible {
+  outline: 4px solid oklch(0.55 0.22 30) !important;
+  outline-offset: 3px !important;
+}
+
+/* Texto e fundo: força contraste máximo onde houver tons médios/baixos.
+   Mantém branco apenas se já for explicitamente branco. */
+html.a11y-high-contrast body,
+html.a11y-high-contrast main,
+html.a11y-high-contrast section,
+html.a11y-high-contrast article,
+html.a11y-high-contrast header,
+html.a11y-high-contrast footer,
+html.a11y-high-contrast aside,
+html.a11y-high-contrast nav,
+html.a11y-high-contrast div,
+html.a11y-high-contrast p,
+html.a11y-high-contrast span,
+html.a11y-high-contrast li,
+html.a11y-high-contrast label,
+html.a11y-high-contrast h1,
+html.a11y-high-contrast h2,
+html.a11y-high-contrast h3,
+html.a11y-high-contrast h4,
+html.a11y-high-contrast h5,
+html.a11y-high-contrast h6 {
+  color: oklch(0 0 0) !important;
+}
+html.a11y-high-contrast a {
+  color: oklch(0.25 0.20 265) !important;
+  text-decoration: underline !important;
+}
+/* Reforça ícones (Lucide e similares usam currentColor / stroke) */
+html.a11y-high-contrast svg {
+  color: oklch(0 0 0) !important;
+  stroke-width: 2.5 !important;
+}
+/* Indicadores visuais — barras, badges, dots: aumenta saturação/contraste */
+html.a11y-high-contrast [role="status"],
+html.a11y-high-contrast [data-state="active"],
+html.a11y-high-contrast [aria-current="page"] {
+  outline: 2px solid oklch(0 0 0) !important;
+  outline-offset: 2px;
+}
+/* Elementos com fundo colorido — em alto contraste, vira PRETO sólido com
+   texto e ícones BRANCOS. Garante legibilidade AAA independente da cor
+   original do design. Usa [data-tone] (atributo desacoplado de classe) para
+   que qualquer card tonal nova respeite o modo automaticamente, sem precisar
+   editar este arquivo. Os seletores [class*="bg-..."] cobrem utilitários
+   semânticos compartilhados (primary, accent, etc.). */
+html.a11y-high-contrast [data-tone],
+html.a11y-high-contrast [class*="bg-primary"]:not([class*="bg-primary/"]),
+html.a11y-high-contrast [class*="bg-destructive"]:not([class*="bg-destructive/"]),
+html.a11y-high-contrast [class*="bg-accent"]:not([class*="bg-accent/"]),
+html.a11y-high-contrast [class*="bg-success"]:not([class*="bg-success/"]),
+html.a11y-high-contrast [class*="bg-warning"]:not([class*="bg-warning/"]),
+html.a11y-high-contrast [class*="bg-sbpc-blue"],
+html.a11y-high-contrast [class*="bg-sbpc-green"],
+html.a11y-high-contrast [class*="bg-sbpc-orange"],
+html.a11y-high-contrast [class*="bg-sbpc-red"],
+html.a11y-high-contrast [data-variant="destructive"] {
+  background-color: oklch(0 0 0) !important;
+  background-image: none !important;
+  color: oklch(1 0 0) !important;
+  border-color: oklch(1 0 0) !important;
+}
+/* Todos os descendentes (texto, spans, parágrafos, headings, links) ficam brancos */
+html.a11y-high-contrast [data-tone] *,
+html.a11y-high-contrast [class*="bg-primary"]:not([class*="bg-primary/"]) *,
+html.a11y-high-contrast [class*="bg-destructive"]:not([class*="bg-destructive/"]) *,
+html.a11y-high-contrast [class*="bg-accent"]:not([class*="bg-accent/"]) *,
+html.a11y-high-contrast [class*="bg-success"]:not([class*="bg-success/"]) *,
+html.a11y-high-contrast [class*="bg-warning"]:not([class*="bg-warning/"]) *,
+html.a11y-high-contrast [class*="bg-sbpc-blue"] *,
+html.a11y-high-contrast [class*="bg-sbpc-green"] *,
+html.a11y-high-contrast [class*="bg-sbpc-orange"] *,
+html.a11y-high-contrast [class*="bg-sbpc-red"] *,
+html.a11y-high-contrast [data-variant="destructive"] * {
+  color: oklch(1 0 0) !important;
+  border-color: oklch(1 0 0) !important;
+}
+/* SVGs (ícones Lucide) brancos com stroke reforçado */
+html.a11y-high-contrast [data-tone] svg,
+html.a11y-high-contrast [class*="bg-primary"]:not([class*="bg-primary/"]) svg,
+html.a11y-high-contrast [class*="bg-destructive"]:not([class*="bg-destructive/"]) svg,
+html.a11y-high-contrast [class*="bg-accent"]:not([class*="bg-accent/"]) svg,
+html.a11y-high-contrast [class*="bg-success"]:not([class*="bg-success/"]) svg,
+html.a11y-high-contrast [class*="bg-warning"]:not([class*="bg-warning/"]) svg,
+html.a11y-high-contrast [class*="bg-sbpc-blue"] svg,
+html.a11y-high-contrast [class*="bg-sbpc-green"] svg,
+html.a11y-high-contrast [class*="bg-sbpc-orange"] svg,
+html.a11y-high-contrast [class*="bg-sbpc-red"] svg,
+html.a11y-high-contrast [data-variant="destructive"] svg {
+  color: oklch(1 0 0) !important;
+  stroke: oklch(1 0 0) !important;
+  stroke-width: 2.5 !important;
+}
+/* Contêineres internos de ícones (ex.: bg-black/15, bg-card-*-icon) viram
+   brancos translúcidos para destacar o ícone branco sobre o fundo preto */
+html.a11y-high-contrast [data-tone] [class*="bg-"],
+html.a11y-high-contrast [class*="bg-primary"]:not([class*="bg-primary/"]) [class*="bg-"],
+html.a11y-high-contrast [class*="bg-destructive"]:not([class*="bg-destructive/"]) [class*="bg-"] {
+  background-color: oklch(1 0 0 / 0.18) !important;
+  background-image: none !important;
+  border: 2px solid oklch(1 0 0) !important;
+}
+
+
+
+/* Texto secundário não pode ser cinza claro em alto contraste */
+html.a11y-high-contrast .text-muted-foreground,
+html.a11y-high-contrast [class*="opacity-"] {
+  color: oklch(0 0 0) !important;
+  opacity: 1 !important;
+}
+
+/* Dentro de blocos coloridos (fundo vira preto em alto contraste),
+   o texto secundário / com opacidade precisa continuar BRANCO, senão
+   fica preto sobre preto e o usuário só enxerga um traço. */
+html.a11y-high-contrast [data-tone] .text-muted-foreground,
+html.a11y-high-contrast [data-tone] [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-primary"]:not([class*="bg-primary/"]) .text-muted-foreground,
+html.a11y-high-contrast [class*="bg-primary"]:not([class*="bg-primary/"]) [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-destructive"]:not([class*="bg-destructive/"]) .text-muted-foreground,
+html.a11y-high-contrast [class*="bg-destructive"]:not([class*="bg-destructive/"]) [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-accent"]:not([class*="bg-accent/"]) .text-muted-foreground,
+html.a11y-high-contrast [class*="bg-accent"]:not([class*="bg-accent/"]) [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-success"]:not([class*="bg-success/"]) [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-warning"]:not([class*="bg-warning/"]) [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-sbpc-green"] [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-sbpc-blue"] [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-sbpc-orange"] [class*="opacity-"],
+html.a11y-high-contrast [class*="bg-sbpc-red"] [class*="opacity-"] {
+  color: oklch(1 0 0) !important;
+  opacity: 1 !important;
+}
+
+/* Reduzir animações */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Amigável para dislexia — troca todas as fontes por OpenDyslexic */
+html.a11y-dyslexia,
+html.a11y-dyslexia body,
+html.a11y-dyslexia * {
+  font-family: "OpenDyslexic", "Comic Sans MS", sans-serif !important;
+}
+
+
+/* ============================================================
+ * Exportação PDF (html2pdf → html2canvas).
+ * html2canvas não entende oklch(); durante a exportação aplicamos
+ * html.pdf-export para reescrever todos os tokens semânticos em sRGB (hex).
+ * Não afeta a UI normal — só a captura para PDF.
+ * ============================================================ */
+html.pdf-export {
+  --sbpc-green-deep: #2F5A4A;
+  --sbpc-green: #35574D;
+  --sbpc-orange: #D88B72;
+  --sbpc-blue: #35574D;
+  --sbpc-red: #C85A3F;
+  --sbpc-cream: #F3F3EF;
+
+  --card-medical: #D88B72;
+  --card-medical-icon: #C26F56;
+  --card-child: #8FB8C1;
+  --card-child-icon: #799CA4;
+  --card-locate: #7FA0BC;
+  --card-locate-icon: #6586A3;
+  --card-access: #8DA88E;
+  --card-access-icon: #6F8D70;
+  --card-transport: #D2AE6A;
+  --card-transport-icon: #B8924D;
+  --card-on-color: #FFFFFF;
+
+  --background: #FFFFFF;
+  --foreground: #35574D;
+  --card: #FFFFFF;
+  --card-foreground: #35574D;
+  --popover: #FFFFFF;
+  --popover-foreground: #35574D;
+  --primary: #2F5A4A;
+  --primary-foreground: #F8F8F5;
+  --secondary: #DDE2D8;
+  --secondary-foreground: #2F5A4A;
+  --muted: #ECEEE8;
+  --muted-foreground: #5F7A72;
+  --accent: #D2AE6A;
+  --accent-foreground: #FFFFFF;
+  --destructive: #D88B72;
+  --destructive-foreground: #FFFFFF;
+  --success: #2F5A4A;
+  --success-foreground: #FFFFFF;
+  --warning: #D2AE6A;
+  --warning-foreground: #4A3A1E;
+  --border: #C7CFC0;
+  --input: #C7CFC0;
+  --ring: #2F5A4A;
+
+  --chart-1: #2F5A4A;
+  --chart-2: #D2AE6A;
+  --chart-3: #7FA0BC;
+  --chart-4: #D88B72;
+  --chart-5: #8DA88E;
+
+  --sidebar: #F3F3EF;
+  --sidebar-foreground: #35574D;
+  --sidebar-primary: #2F5A4A;
+  --sidebar-primary-foreground: #F8F8F5;
+  --sidebar-accent: #DDE2D8;
+  --sidebar-accent-foreground: #2F5A4A;
+  --sidebar-border: #C7CFC0;
+  --sidebar-ring: #2F5A4A;
+}
+html.pdf-export body {
+  background: #FFFFFF !important;
+}
+

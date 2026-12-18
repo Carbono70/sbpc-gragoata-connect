@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-simulacao
+Disallow: /monitor
+Disallow: /auth
+Disallow: /manuais
+Disallow: /homologacao
+Disallow: /solicitacao/
+
+Sitemap: https://sbpc.lovable.app/sitemap.xml

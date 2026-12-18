@@ -1,0 +1,1 @@
+ALTER TABLE public.duvidas ADD COLUMN IF NOT EXISTS resposta text;

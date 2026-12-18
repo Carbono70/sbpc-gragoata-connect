@@ -1,0 +1,1 @@
+UPDATE public.homolog_sessions SET ativo = false, papel_ativo = NULL, atualizada_em = now() WHERE ativo = true OR papel_ativo IS NOT NULL;
