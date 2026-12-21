@@ -1,6 +1,6 @@
 # Public source release checklist
 
-Updated 21 December 2026. The source-demonstration scope, project license **MIT** and **Copyright (c) 2026 Ricardo Campanha Carrano** were approved. The repository remains private.
+Updated 21 December 2026. The source-demonstration scope, project license **MIT** and **Copyright (c) 2026 Ricardo Campanha Carrano** were approved. The owner explicitly approved public visibility on 21 December 2026, and GitHub visibility was verified as public.
 
 ## Completed preparation
 
@@ -14,8 +14,8 @@ Private synchronization uses a normal fast-forward commit/push after auditing th
 
 ## Required before public visibility
 
-- [ ] Approve public visibility explicitly for this repository, with the documented source-only/research scope and remaining limitations.
-- [ ] Reconfirm the private remote's final commit, license files and exclusions immediately before changing visibility; preserve or report any intervening history changes.
+- [x] Owner approved public visibility for this repository as a source demonstration with the documented limitations.
+- [x] The reviewed private remote commit and public visibility change were verified. Subsequent documentation-status updates use normal commits and preserve the same source/license boundary.
 
 ## Separate operational work
 

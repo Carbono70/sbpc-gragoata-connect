@@ -6,7 +6,7 @@ Research and event-assistance software for campus navigation, accessibility supp
 
 This repository is being prepared as a **source-code demonstration and provenance record** of the project developed by the owner. It lets reviewers inspect implementation, structure and documented work. The source is research/prototype material; it does not certify physical accessibility, navigation accuracy, emergency response or production readiness.
 
-Canonical repository: https://github.com/Carbono70/sbpc-gragoata-connect. It remains **private pending owner approval**. Project license for original content: **MIT**, approved by the owner. **Copyright (c) 2026 Ricardo Campanha Carrano.** See [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT) and the [license decision](LICENSE_PROPOSAL.md). Third-party terms remain independent.
+Canonical repository: https://github.com/Carbono70/sbpc-gragoata-connect. **Public source demonstration**, opened with the owner's explicit approval on 21 December 2026. Project license for original content: **MIT**, approved by the owner. **Copyright (c) 2026 Ricardo Campanha Carrano.** See [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT) and the [license decision](LICENSE_PROPOSAL.md). Third-party terms remain independent.
 
 Recovered read-only from the original Lovable project at `a0cda4743f89d702d0242a6db22cfdc7ef38e595`. The original project and backend remain unchanged. The GitHub snapshot contains an index of 446 edit metadata records; native Git ancestry remains on Lovable and was not reconstructed.
 

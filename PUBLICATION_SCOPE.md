@@ -19,3 +19,7 @@ The owner requested portfolio evidence of code produced. The prepared README and
 ## Approved license adoption — 21 December 2026
 
 The owner subsequently approved MIT for original project content, with Copyright (c) 2026 Ricardo Campanha Carrano. LICENSE/COPYRIGHT implement the decision, while third-party terms remain independent. Earlier paragraphs describe the historical preparation stage before that approval. Private synchronization is authorized; public visibility, exposure of the SIGABEM historical contact, live deployment and data publication remain separate decisions.
+
+## Public source visibility approved — 21 December 2026
+
+The owner subsequently explicitly authorized public visibility for this repository, and the GitHub change was verified. Earlier paragraphs describe the private preparation stage. This source-only opening does not deploy an app, activate event/medical services, publish operational data, change third-party terms or approve publication of SIGABEM. Known dependency advisories and runtime limitations remain documented.
