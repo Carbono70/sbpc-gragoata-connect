@@ -11,3 +11,11 @@ Some static assets are represented by platform-specific metadata pointers, and t
 The default demonstration guard must remain active unless live-service activation is separately reviewed and explicitly authorized. Repository publication does not validate medical response, emergency routing, accessibility performance, staff availability, notification delivery, or real-device behavior.
 
 See `PROVENANCE.md` for the difference between the new sanitized snapshot and the native Git history preserved on the original service.
+
+## Source demonstration preparation — 21 December 2026
+
+The owner requested portfolio evidence of code produced. The prepared README and provenance/release documents explain this source-only intent. [LICENSE_PROPOSAL](LICENSE_PROPOSAL.md) recommends MIT for original content, while [THIRD_PARTY_ATTRIBUTIONS](THIRD_PARTY_ATTRIBUTIONS.md) records Hippocratic, MPL and font-specific terms. No effective new license, commit/push, visibility change or application activation is performed in this preparation. Historical dependency advisories remain disclosed in [SECURITY_AND_LIMITATIONS](SECURITY_AND_LIMITATIONS.md).
+
+## Approved license adoption — 21 December 2026
+
+The owner subsequently approved MIT for original project content, with Copyright (c) 2026 Ricardo Campanha Carrano. LICENSE/COPYRIGHT implement the decision, while third-party terms remain independent. Earlier paragraphs describe the historical preparation stage before that approval. Private synchronization is authorized; public visibility, exposure of the SIGABEM historical contact, live deployment and data publication remain separate decisions.
